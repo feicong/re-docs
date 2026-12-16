@@ -19,7 +19,7 @@ Windows 11专业版本下载：[https://www.microsoft.com/zh-cn/software-downloa
 Windows 11系统安装后激活（管理员权限运行PowerShell)：
 
 ```powershell
-irm massgrave.dev/get.ps1 | iex
+irm https://get.activated.win | iex
 ```
 
 ### 关闭Windows Defender
