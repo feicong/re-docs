@@ -28,6 +28,23 @@ irm massgrave.dev/get.ps1 | iex
 Set-MpPreference -DisableRealtimeMonitoring $true
 ```
 
+### 开OpenSSH
+
+```powershell
+$n = (Get-WindowsCapability -Online |
+      ? Name -like 'OpenSSH.Server*').Name
+    Add-WindowsCapability -Online -Name $n
+    Set-Service sshd -StartupType Automatic
+    Start-Service sshd
+    netsh advfirewall firewall add rule `
+      name="OpenSSH-Server" dir=in action=allow `
+      protocol=TCP localport=22
+    reg add HKLM\SOFTWARE\OpenSSH /v DefaultShell `
+      /d C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe /f
+    Restart-Service sshd
+    Get-Service sshd
+```
+
 ### 关闭 UAC（用户账户控制）
 
 ```powershell
