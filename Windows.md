@@ -33,16 +33,45 @@ Set-MpPreference -DisableRealtimeMonitoring $true
 ```powershell
 $n = (Get-WindowsCapability -Online |
       ? Name -like 'OpenSSH.Server*').Name
-    Add-WindowsCapability -Online -Name $n
-    Set-Service sshd -StartupType Automatic
-    Start-Service sshd
-    netsh advfirewall firewall add rule `
-      name="OpenSSH-Server" dir=in action=allow `
-      protocol=TCP localport=22
-    reg add HKLM\SOFTWARE\OpenSSH /v DefaultShell `
-      /d C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe /f
-    Restart-Service sshd
-    Get-Service sshd
+Add-WindowsCapability -Online -Name $n
+Set-Service sshd -StartupType Automatic
+Start-Service sshd
+netsh advfirewall firewall add rule `
+name="OpenSSH-Server" dir=in action=allow `
+protocol=TCP localport=22
+reg add HKLM\SOFTWARE\OpenSSH /v DefaultShell `
+/d C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe /f
+Restart-Service sshd
+Get-Service sshd
+```
+
+OpenSSH免密登陆：
+
+```powershell
+KEY=$(tr -d '\r\n' < ~/.ssh/id_ed25519.pub)
+PS=$(
+printf '$k=%s\n' "'$KEY'"
+printf '%s\n' '$ErrorActionPreference="Stop"'
+printf '%s\n' '$u=New-Object Text.UTF8Encoding $false'
+printf '%s\n' '$id=[Security.Principal.WindowsIdentity]::GetCurrent()'
+printf '%s\n' '$sid=$id.User.Value'
+printf '%s\n' '$r=[Security.Principal.WindowsBuiltInRole]::Administrator'
+printf '%s\n' '$adm=([Security.Principal.WindowsPrincipal]$id).IsInRole($r)'
+printf '%s\n' 'function A($p,$s){'
+printf '%s\n' '$d=Split-Path $p;if(!(Test-Path $d)){mkdir $d -Force|Out-Null}'
+printf '%s\n' '$l=@();if(Test-Path $p){$l=@(gc $p|?{$_}|%{$_.Trim()}|?{$_})}'
+printf '%s\n' 'if($l -notcontains $k){$l+=$k}'
+printf '%s\n' '[IO.File]::WriteAllText($p,(($l -join "`n")+"`n"),$u)'
+printf '%s\n' 'icacls $p /reset|Out-Null'
+printf '%s\n' 'icacls $p /inheritance:r /grant "*S-1-5-18:F" /grant $s|Out-Null'
+printf '%s\n' '}'
+printf '%s\n' 'A "$env:USERPROFILE\.ssh\authorized_keys" "*${sid}:F"'
+printf '%s\n' '$ap="C:\ProgramData\ssh\administrators_authorized_keys"'
+printf '%s\n' 'if($adm){A $ap "*S-1-5-32-544:F";"OK: admin+user"}'
+printf '%s\n' 'if(!$adm){"OK: user"}'
+)
+B64=$(printf '%s' "$PS" | iconv -f UTF-8 -t UTF-16LE | base64 | tr -d '\r\n')
+ssh <用户>@<机器IP> "powershell -NoProfile -EncodedCommand $B64"
 ```
 
 ### 关闭 UAC（用户账户控制）
