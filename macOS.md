@@ -45,9 +45,9 @@ rm -rf brew-install
 ### 编程语言与开发工具
 
 ```bash
-brew install pkg-config poetry gtk+3 gtk4 libtool autoconf automake help2man pygobject3 python3 python@3.13 qt \
-    llvm llvm@22 ruby lua make meson ninja node npm gcc nvm vala vala-language-server git git-lfs openjdk openjdk@25 \
-    kotlin go perl gradle maven pipx vim cmake -y
+brew install pkg-config libtool autoconf automake help2man python3 \
+    llvm ruby lua make meson ninja node npm nvm git git-lfs openjdk openjdk@25 \
+    go gradle maven pipx vim cmake -y
 
 sudo ln -sfn /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-25.jdk
 ```
@@ -56,15 +56,14 @@ sudo ln -sfn /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk /Library/Java/Java
 ### 工具与库
 
 ```bash
-brew install graphviz libsoup grep libsoup@2 plantuml gstreamer libssh2 aria2 axel libtiff protobuf psutils libunibreak pup libusb \
-    pycparser bash libusbmuxd bash-completion libusrsctp bc binutils imagemagick bison libx11 brotli qemu u-boot-tools jpeg-turbo \
-    jq json-glib readline jsoncpp jsonrpc-glib libyaml repo reprepro colima quickjs coreutils cryptography libarchive scrcpy curl grpcurl \
-    sdl2 lz4 shared-mime-info dbus lzip simg2img dbus-glib docker-completion dtc dwarf mbedtls dwarfutils libedit sqlite libelf \
-    libevent mitmproxy ffmpeg libffi file-formula libgcrypt flac libgee mpg123 tcpdump flex tesseract fontconfig ncurses tesseract-lang \
-    freetype texinfo libimobiledevice gawk tree ca-certificates gdbm libmagic nspr ucl gettext gh glab unifdef libnghttp2 unzip libnghttp3 \
-    libnice glib glib-networking webp libpcap openjpeg wget gnu-sed libplist gnupg libpng openssl gnutls libpsl x265 x264 \
-     xz googletest pcre2 gperf z3 libslirp zip zstd p7zip ios-deploy binwalk upx XQuartz \
-    apktool jadx capstone mpv websocat chsrc mole witr fastfetch -y
+brew install graphviz libsoup grep libssh2 aria2 protobuf psutils libunibreak pup libusb \
+    pycparser bash bash-completion libusrsctp bc binutils imagemagick bison brotli qemu \
+    jq readline repo reprepro colima quickjs coreutils cryptography scrcpy curl \
+    lz4 lzip dwarfutils sqlite ffmpeg file-formula tcpdump flex fontconfig ncurses \
+    freetype texinfo libimobiledevice gawk tree ca-certificates gh unzip libnghttp3 \
+    libpcap openjpeg wget gnu-sed gnupg libpng openssl gnutls x265 x264 \
+     xz z3 libslirp zip zstd p7zip ios-deploy binwalk upx XQuartz \
+    capstone chsrc mole witr fastfetch -y
 ```
 
 ### 配置x11
